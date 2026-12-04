@@ -2,9 +2,8 @@ package net.anweisen.bannerseverywhere.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.anweisen.bannerseverywhere.hanging.HangingBannerBlock;
-import net.anweisen.bannerseverywhere.side.SideBannerBlock;
-import net.anweisen.bannerseverywhere.sideways.SidewaysBannerBlock;
+import net.anweisen.bannerseverywhere.BannersEverywhereMod.Type;
+import net.anweisen.bannerseverywhere.ModBannerBlockEntity;
 import net.anweisen.bannerseverywhere.util.OrientationHelper;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
@@ -30,7 +29,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.Unit;
 import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.WallBannerBlock;
-import net.minecraft.world.level.block.entity.BannerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.phys.Vec3;
@@ -40,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * Renders the sideways, side and hanging banners. Model parts are laid out in the old (pre 1.21.2) banner
  * coordinates and positioned per type via the pose stack, as submitted models are drawn later.
  */
-public class ModBannerRenderer implements BlockEntityRenderer<BannerBlockEntity, ModBannerRenderer.State> {
+public class ModBannerRenderer implements BlockEntityRenderer<ModBannerBlockEntity, ModBannerRenderer.State> {
 
   public static class State extends BannerRenderState {
     Type type = Type.HANGING;
@@ -49,8 +47,6 @@ public class ModBannerRenderer implements BlockEntityRenderer<BannerBlockEntity,
     float rotation;
     float swing;
   }
-
-  enum Type {SIDEWAYS, SIDE, HANGING}
 
   private static final float S = 0.6666667F;
 
@@ -86,7 +82,7 @@ public class ModBannerRenderer implements BlockEntityRenderer<BannerBlockEntity,
   }
 
   @Override
-  public void extractRenderState(BannerBlockEntity entity, State state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+  public void extractRenderState(ModBannerBlockEntity entity, State state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
     BlockEntityRenderer.super.extractRenderState(entity, state, partialTicks, cameraPosition, breakProgress);
     BlockState blockState = entity.getBlockState();
     state.baseColor = entity.getBaseColor();
@@ -98,9 +94,7 @@ public class ModBannerRenderer implements BlockEntityRenderer<BannerBlockEntity,
     state.phase = ((float) Math.floorMod(hash + time, 100L) + partialTicks) / 100.0F;
     state.swing = Mth.sin((hash + time + partialTicks) * 0.1F) * 2.0F;
 
-    if (blockState.getBlock() instanceof SidewaysBannerBlock) state.type = Type.SIDEWAYS;
-    else if (blockState.getBlock() instanceof SideBannerBlock) state.type = Type.SIDE;
-    else state.type = Type.HANGING;
+    state.type = entity.kind;
 
     if (state.type == Type.HANGING) {
       state.rotation = RotationSegment.convertToDegrees(blockState.getValue(BannerBlock.ROTATION));

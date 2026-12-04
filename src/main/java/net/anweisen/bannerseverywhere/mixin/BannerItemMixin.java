@@ -35,15 +35,15 @@ public abstract class BannerItemMixin extends BlockItem {
         double deltaY = context.getClickLocation().y() - context.getClickedPos().getY();
         BlockState state;
         if (deltaY < 0.25 || deltaY > 0.75) {
-          state = BannersEverywhereMod.getSideBannerBlock(item.getColor()).getStateForPlacement(context);
+          state = BannersEverywhereMod.getBannerBlock(BannersEverywhereMod.Type.SIDE, item.getColor()).getStateForPlacement(context);
         } else if (context.getPlayer().isShiftKeyDown()) {
-          state = BannersEverywhereMod.getSidewaysBannerBlock(item.getColor()).getStateForPlacement(context);
+          state = BannersEverywhereMod.getBannerBlock(BannersEverywhereMod.Type.SIDEWAYS, item.getColor()).getStateForPlacement(context);
         } else {
           return;
         }
         callback.setReturnValue(state);
       } else if (side == Direction.DOWN) {
-        BlockState state = BannersEverywhereMod.getHangingBannerBlock(item.getColor()).getStateForPlacement(context);
+        BlockState state = BannersEverywhereMod.getBannerBlock(BannersEverywhereMod.Type.HANGING, item.getColor()).getStateForPlacement(context);
         callback.setReturnValue(state);
       }
     }

@@ -8,8 +8,8 @@ public class BannersEverywhereClientMod implements ClientModInitializer {
 
   @Override
   public void onInitializeClient() {
-    BlockEntityRenderers.register(BannersEverywhereMod.SIDEWAYS_BANNER_TYPE, ModBannerRenderer::new);
-    BlockEntityRenderers.register(BannersEverywhereMod.SIDE_BANNER_TYPE, ModBannerRenderer::new);
-    BlockEntityRenderers.register(BannersEverywhereMod.HANGING_BANNER_TYPE, ModBannerRenderer::new);
+    for (BannersEverywhereMod.Type type : BannersEverywhereMod.Type.values()) {
+      BlockEntityRenderers.register(BannersEverywhereMod.getBannerType(type), ModBannerRenderer::new);
+    }
   }
 }

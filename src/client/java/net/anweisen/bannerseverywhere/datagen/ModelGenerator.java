@@ -21,9 +21,9 @@ public class ModelGenerator extends FabricModelProvider {
   @Override
   public void generateBlockStateModels(BlockModelGenerators generator) {
     for (DyeColor color : DyeColor.values()) {
-      generator.createParticleOnlyBlock(BannersEverywhereMod.getHangingBannerBlock(color), Blocks.OAK_PLANKS);
-      generator.createParticleOnlyBlock(BannersEverywhereMod.getSidewaysBannerBlock(color), Blocks.OAK_PLANKS);
-      generator.createParticleOnlyBlock(BannersEverywhereMod.getSideBannerBlock(color), Blocks.OAK_PLANKS);
+      for (BannersEverywhereMod.Type type : BannersEverywhereMod.Type.values()) {
+        generator.createParticleOnlyBlock(BannersEverywhereMod.getBannerBlock(type, color), Blocks.OAK_PLANKS);
+      }
     }
   }
 

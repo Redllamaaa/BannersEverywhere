@@ -2,20 +2,21 @@ package net.anweisen.bannerseverywhere.hanging;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * @author anweisen | https://github.com/anweisen
- * @since 1.0
- */
+import java.util.function.Supplier;
+
 public class HangingBannerBlock extends BannerBlock {
 
-  public HangingBannerBlock(DyeColor dyeColor, Properties settings) {
+  private final Supplier<? extends BlockEntityType<?>> type;
+
+  public HangingBannerBlock(DyeColor dyeColor, Properties settings, Supplier<? extends BlockEntityType<?>> type) {
     super(dyeColor, settings);
+    this.type = type;
   }
 
   @Override
@@ -24,12 +25,7 @@ public class HangingBannerBlock extends BannerBlock {
   }
 
   @Override
-  public BlockState getStateForPlacement(BlockPlaceContext context) {
-    return super.getStateForPlacement(context);
-  }
-
-  @Override
   public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-    return new HangingBannerBlockEntity(pos, state);
+    return type.get().create(pos, state);
   }
 }
