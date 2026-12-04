@@ -1,12 +1,12 @@
 package net.anweisen.bannerseverywhere.util;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.HorizontalFacingBlock;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.state.property.DirectionProperty;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.world.WorldView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 /**
  * @author anweisen | https://github.com/anweisen
@@ -14,19 +14,19 @@ import net.minecraft.world.WorldView;
  */
 public class OrientationHelper {
 
-  public static final DirectionProperty ORIENTATION_PROPERTY = DirectionProperty.of("orientation", Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);
+  public static final EnumProperty<Direction> ORIENTATION_PROPERTY = EnumProperty.create("orientation", Direction.class, Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);
 
-  public static BlockState getPlacementStateWithFacingAndOrientation(ItemPlacementContext context, BlockState defaultState) {
-    WorldView worldView = context.getWorld();
-    BlockPos blockPos = context.getBlockPos();
-    Direction[] directions = context.getPlacementDirections();
+  public static BlockState getPlacementStateWithFacingAndOrientation(BlockPlaceContext context, BlockState defaultState) {
+    LevelReader worldView = context.getLevel();
+    BlockPos blockPos = context.getClickedPos();
+    Direction[] directions = context.getNearestLookingDirections();
 
     for (Direction direction : directions) {
       if (direction.getAxis().isHorizontal()) {
         Direction facing = direction.getOpposite();
-        defaultState = defaultState.with(HorizontalFacingBlock.FACING, facing);
-        if (defaultState.canPlaceAt(worldView, blockPos)) {
-          return defaultState.with(OrientationHelper.ORIENTATION_PROPERTY, OrientationHelper.calculateNearerOrientationDirection(direction, context.getPlayerYaw()));
+        defaultState = defaultState.setValue(HorizontalDirectionalBlock.FACING, facing);
+        if (defaultState.canSurvive(worldView, blockPos)) {
+          return defaultState.setValue(OrientationHelper.ORIENTATION_PROPERTY, OrientationHelper.calculateNearerOrientationDirection(direction, context.getRotation()));
         }
       }
     }
@@ -37,11 +37,11 @@ public class OrientationHelper {
   public static Direction calculateNearerOrientationDirection(Direction currentDirection, float yaw) {
     float normalizedYaw = Math.abs(yaw + 360) % 360;
 
-    Direction clockwiseDirection = currentDirection.rotateYClockwise();
-    Direction counterclockwiseDirection = currentDirection.rotateYCounterclockwise();
+    Direction clockwiseDirection = currentDirection.getClockWise();
+    Direction counterclockwiseDirection = currentDirection.getCounterClockWise();
 
-    float clockwiseYaw = clockwiseDirection.asRotation();
-    float counterclockwiseYaw = counterclockwiseDirection.asRotation();
+    float clockwiseYaw = clockwiseDirection.toYRot();
+    float counterclockwiseYaw = counterclockwiseDirection.toYRot();
     if (clockwiseYaw == 0 && normalizedYaw > 180) clockwiseYaw = 360;
     if (counterclockwiseYaw == 0 && normalizedYaw > 180) counterclockwiseYaw = 360;
 

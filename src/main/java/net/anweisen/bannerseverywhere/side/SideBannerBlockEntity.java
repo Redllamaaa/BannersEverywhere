@@ -1,11 +1,11 @@
 package net.anweisen.bannerseverywhere.side;
 
 import net.anweisen.bannerseverywhere.BannersEverywhereMod;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BannerBlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.util.DyeColor;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.entity.BannerBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * @author anweisen | https://github.com/anweisen
@@ -22,8 +22,8 @@ public class SideBannerBlockEntity extends BannerBlockEntity {
   }
 
   @Override
-  public boolean supports(BlockState state) {
-    return state.getBlock() instanceof SideBannerBlock || super.supports(state);
+  public boolean isValidBlockState(BlockState state) {
+    return state.getBlock() instanceof SideBannerBlock || super.isValidBlockState(state);
   }
 
   @Override
