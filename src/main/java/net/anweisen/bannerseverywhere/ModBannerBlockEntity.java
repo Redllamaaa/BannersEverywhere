@@ -9,11 +9,13 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class ModBannerBlockEntity extends BannerBlockEntity {
 
-  public final BannersEverywhereMod.Type kind;
-
-  public ModBannerBlockEntity(BannersEverywhereMod.Type kind, BlockPos pos, BlockState state) {
+  public ModBannerBlockEntity(BlockPos pos, BlockState state) {
     super(pos, state);
-    this.kind = kind;
+  }
+
+  // derived from the block state, not a field: getType() is called from the super constructor (e.g. by Lithium)
+  public BannersEverywhereMod.Type kind() {
+    return BannersEverywhereMod.typeOf(getBlockState().getBlock());
   }
 
   // runs inside the super constructor (before fields are set) against vanilla's banner type, which lacks our blocks
@@ -24,6 +26,6 @@ public class ModBannerBlockEntity extends BannerBlockEntity {
 
   @Override
   public BlockEntityType<?> getType() {
-    return BannersEverywhereMod.getBannerType(kind);
+    return BannersEverywhereMod.getBannerType(kind());
   }
 }

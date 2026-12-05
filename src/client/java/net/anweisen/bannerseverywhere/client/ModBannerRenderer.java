@@ -94,7 +94,7 @@ public class ModBannerRenderer implements BlockEntityRenderer<ModBannerBlockEnti
     state.phase = ((float) Math.floorMod(hash + time, 100L) + partialTicks) / 100.0F;
     state.swing = Mth.sin((hash + time + partialTicks) * 0.1F) * 2.0F;
 
-    state.type = entity.kind;
+    state.type = entity.kind();
 
     if (state.type == Type.HANGING) {
       state.rotation = RotationSegment.convertToDegrees(blockState.getValue(BannerBlock.ROTATION));

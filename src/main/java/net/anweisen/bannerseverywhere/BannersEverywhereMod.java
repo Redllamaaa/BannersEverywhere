@@ -44,12 +44,18 @@ public class BannersEverywhereMod implements ModInitializer {
       BLOCKS.put(type, blocks);
       Set<Block> all = new HashSet<>(blocks.values());
       TYPES.put(type, Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id(type.name().toLowerCase() + "_banner"),
-        new BlockEntityType<>((pos, state) -> new ModBannerBlockEntity(type, pos, state), all)));
+        new BlockEntityType<>(ModBannerBlockEntity::new, all)));
     }
   }
 
   public static Block getBannerBlock(Type type, DyeColor color) {
     return BLOCKS.get(type).get(color);
+  }
+
+  public static Type typeOf(Block block) {
+    for (Type type : Type.values())
+      if (BLOCKS.get(type).containsValue(block)) return type;
+    throw new IllegalArgumentException("Not a Banners Everywhere block: " + block);
   }
 
   public static BlockEntityType<ModBannerBlockEntity> getBannerType(Type type) {
