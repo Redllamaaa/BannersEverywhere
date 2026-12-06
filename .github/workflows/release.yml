@@ -35,7 +35,9 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - run: ./gradlew build
+      - run: chmod +x ./gradlew
+
+      - run: ./gradlew runDatagen build
 
       - name: Publish release
         env:
