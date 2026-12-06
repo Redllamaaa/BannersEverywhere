@@ -37,7 +37,9 @@ jobs:
 
       - run: chmod +x ./gradlew
 
-      - run: ./gradlew runDatagen build
+      - run: ./gradlew runDatagen
+
+      - run: ./gradlew build
 
       - name: Publish release
         env:
