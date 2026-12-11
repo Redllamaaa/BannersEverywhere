@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Fabric mod (Minecraft 26.3, Mojang names (no mappings dependency), Java 25, Fabric Loom 1.19 `net.fabricmc.fabric-loom`) that lets banners be placed in new ways. Versions are pinned in `gradle.properties` (also `mod_version`, which is expanded into `fabric.mod.json`). Branches are named after the MC version (`1.21` is the old 1.21.1/Yarn line).
+Fabric mod (Minecraft 26.4, Mojang names (no mappings dependency), Java 25, Fabric Loom 1.19 `net.fabricmc.fabric-loom`) that lets banners be placed in new ways. Versions are pinned in `gradle.properties` (also `mod_version`, which is expanded into `fabric.mod.json`). Branches are named after the MC version (`1.21` is the old 1.21.1/Yarn line).
 
 ## Commands
 
